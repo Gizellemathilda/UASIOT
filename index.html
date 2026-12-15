@@ -389,7 +389,7 @@
             }
         }
 
-        /* kilat (diganti nama jadi .lightning agar tidak bentrok dengan .flash milik kartu) */
+        /* kilat (nama .lightning agar tidak bentrok dengan .flash milik kartu) */
         .lightning {
             position: absolute;
             inset: 0;
@@ -811,6 +811,107 @@
             color: var(--muted);
             font-size: 13px;
             font-weight: 600
+        }
+
+        /* ================= TEMA BIRU (menyambung dengan banner) ================= */
+        body {
+            background: linear-gradient(180deg, #3d79ad 0%, #8cc7e9 600px, #cfe9f7 100%);
+            background-attachment: fixed
+        }
+
+        .app {
+            background: linear-gradient(180deg, #8cc7e9 0, #d6ecf9 380px, #e9f5fc 100%)
+        }
+
+        /* kondisi awal / data terputus: kartu utama biru, bukan abu-abu */
+        .app.t-off {
+            --accent: #2f7fc1;
+            --hero-a: #5bb4ea;
+            --hero-b: #2a6fb8;
+            --hero-sh: rgba(42, 111, 184, .55);
+            --tint: #e0f0fb
+        }
+
+        /* teks di luar kartu */
+        .meta {
+            margin-top: 4px
+        }
+
+        .upd {
+            color: #2c5a8c
+        }
+
+        .badge {
+            background: #fff;
+            color: #2f6fb5;
+            box-shadow: 0 4px 12px -6px rgba(29, 77, 153, .5)
+        }
+
+        .badge.live {
+            background: #fff;
+            color: var(--accent)
+        }
+
+        h2 {
+            color: #12397a
+        }
+
+        .h2row small {
+            color: #2c5a8c
+        }
+
+        .date {
+            color: #1d4d99
+        }
+
+        /* kartu jadi putih kebiruan */
+        .card {
+            background: rgba(255, 255, 255, .88);
+            border: 1.5px solid #fff;
+            box-shadow: 0 12px 26px -14px rgba(29, 77, 153, .55)
+        }
+
+        .card.flash {
+            background: #d7ecfa
+        }
+
+        #cSiaga {
+            background: var(--tint);
+            border: 2px solid var(--accent)
+        }
+
+        .card .row {
+            color: #2c5a8c
+        }
+
+        .card .sub {
+            color: #5f7ea3
+        }
+
+        .bar {
+            background: #d3e6f5
+        }
+
+        /* daftar catatan */
+        .list {
+            background: rgba(255, 255, 255, .88);
+            box-shadow: 0 12px 26px -14px rgba(29, 77, 153, .45)
+        }
+
+        .item {
+            border-top-color: #dbeaf6
+        }
+
+        .time {
+            color: #2c5a8c
+        }
+
+        .lv small {
+            color: #5f7ea3
+        }
+
+        .empty {
+            color: #5f7ea3
         }
     </style>
 </head>
