@@ -15,13 +15,9 @@
             --blue: #4a5bdc;
             /* warna status */
             --aman: #1f9d62;
-            /* hijau */
             --s1: #0f9fd0;
-            /* biru muda (Siaga 1) */
             --s2: #e8a700;
-            /* kuning (Siaga 2) */
             --s3: #e0364a;
-            /* merah (Siaga 3) */
             --off: #9aa1b5;
 
             /* tema aktif (diubah lewat class t-* di .app) */
@@ -91,7 +87,7 @@
             position: relative;
             overflow: hidden;
             margin: -22px -20px 22px;
-            padding: 30px 16px 126px;
+            padding: 20px 16px 126px;
             text-align: center;
             border-radius: 0 0 32px 32px;
             background: linear-gradient(180deg, #3d79ad 0%, #5da3d3 45%, #8cc7e9 100%)
@@ -170,6 +166,58 @@
             to {
                 transform: translate(-72px, 340px) rotate(12deg)
             }
+        }
+
+        /* bar atas di dalam banner: sapaan, lokasi, lonceng */
+        .hbar {
+            position: relative;
+            z-index: 6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            margin-bottom: 18px
+        }
+
+        .hbar .hi {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            text-shadow: 0 1px 3px rgba(10, 40, 90, .45)
+        }
+
+        .hbar .loc {
+            margin: 3px 0 0;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            text-shadow: 0 1px 3px rgba(10, 40, 90, .45)
+        }
+
+        .hbar .loc span {
+            color: rgba(255, 255, 255, .85);
+            font-size: 13px
+        }
+
+        .hbar .loc svg {
+            fill: #fff
+        }
+
+        .hbar .bell {
+            background: rgba(255, 255, 255, .25);
+            backdrop-filter: blur(4px)
+        }
+
+        .hbar .bell svg {
+            stroke: #fff
+        }
+
+        .hbar .bell.on {
+            background: #fff
+        }
+
+        .hbar .bell.on svg {
+            stroke: #4a5bdc
         }
 
         /* teks judul */
@@ -341,18 +389,18 @@
             }
         }
 
-        /* kilat */
-        .flash {
+        /* kilat (diganti nama jadi .lightning agar tidak bentrok dengan .flash milik kartu) */
+        .lightning {
             position: absolute;
             inset: 0;
             background: #fff;
             opacity: 0;
             pointer-events: none;
             z-index: 7;
-            animation: flash 8s infinite
+            animation: bolt 8s infinite
         }
 
-        @keyframes flash {
+        @keyframes bolt {
 
             0%,
             90%,
@@ -383,28 +431,16 @@
             }
 
             .rain,
-            .flash {
+            .lightning {
                 display: none
             }
         }
 
         /* ================= HALAMAN UTAMA ================= */
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start
-        }
-
         .hi {
             font-size: 13px;
             color: var(--muted);
             font-weight: 600
-        }
-
-        h1 {
-            font-size: 30px;
-            font-weight: 800;
-            margin-top: 2px
         }
 
         .bell {
@@ -799,13 +835,32 @@
 
     <div class="app t-off" id="app">
 
-        <!-- ===== Banner SIAGA-AIR ===== -->
+        <!-- ===== Banner SIAGA-AIR (satu bagian atas) ===== -->
         <header class="banner">
             <div class="sky" aria-hidden="true">
                 <svg class="cloud c1" viewBox="0 0 200 100"><use href="#cloudg" /></svg>
                 <svg class="cloud c2" viewBox="0 0 200 100"><use href="#cloudg" /></svg>
                 <svg class="cloud c3" viewBox="0 0 200 100"><use href="#cloudg" /></svg>
                 <div class="rain" id="rain"></div>
+            </div>
+
+            <!-- sapaan, lokasi, lonceng -->
+            <div class="hbar">
+                <div>
+                    <div class="hi" id="greet">Selamat pagi 👋</div>
+                    <div class="loc">
+                        <svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:4px">
+                            <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                        </svg>Kali Jagir <span>· Surabaya</span>
+                    </div>
+                </div>
+                <button class="bell" id="bell" title="Notifikasi siaga">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5bdc" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                        <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+                    </svg>
+                </button>
             </div>
 
             <div class="htext">
@@ -893,29 +948,8 @@
                 </svg>
             </div>
 
-            <div class="flash" aria-hidden="true"></div>
+            <div class="lightning" aria-hidden="true"></div>
         </header>
-
-        <div class="top">
-            <div>
-                <div class="hi" id="greet">Selamat pagi 👋</div>
-                <h1>Pantau Air</h1>
-            </div>
-            <button class="bell" id="bell" title="Notifikasi siaga">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5bdc" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                    <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
-                </svg>
-            </button>
-        </div>
-
-        <div class="loc">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#4a5bdc">
-                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
-            </svg>
-            Kali Jagir <span>· Surabaya</span>
-        </div>
 
         <div class="meta">
             <span class="badge" id="badge"></span>
