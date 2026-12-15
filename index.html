@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SIAGA AIR - Sistem Deteksi Banjir ESP32</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <title>SIAGA-AIR - Sistem Deteksi Banjir ESP32</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
     <style>
         :root {
@@ -86,51 +86,309 @@
             padding: 22px 20px 48px
         }
 
-        /* banner nama alat */
-        .device {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 14px;
-            margin-bottom: 18px;
-            border-radius: 18px;
-            background: var(--tint);
-            border: 1.5px solid var(--accent);
-            transition: background .4s, border-color .4s
+        /* ================= BANNER ATAS (SIAGA-AIR) ================= */
+        .banner {
+            position: relative;
+            overflow: hidden;
+            margin: -22px -20px 22px;
+            padding: 30px 16px 126px;
+            text-align: center;
+            border-radius: 0 0 32px 32px;
+            background: linear-gradient(180deg, #3d79ad 0%, #5da3d3 45%, #8cc7e9 100%)
         }
 
-        .device .chip {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: var(--accent);
+        .sky {
+            position: absolute;
+            inset: 0;
+            z-index: 1
+        }
+
+        /* awan */
+        .cloud {
+            position: absolute;
+            animation: drift 8s ease-in-out infinite alternate
+        }
+
+        .c1 {
+            width: 200px;
+            left: -48px;
+            top: -26px;
+            color: #5b7fa8
+        }
+
+        .c2 {
+            width: 210px;
+            right: -56px;
+            top: -20px;
+            color: #4d7099;
+            animation-duration: 10s;
+            animation-delay: -3s
+        }
+
+        .c3 {
+            width: 120px;
+            left: 34%;
+            top: -6px;
+            color: #cfe1f1;
+            opacity: .55;
+            animation-duration: 12s;
+            animation-delay: -5s
+        }
+
+        @keyframes drift {
+            from {
+                transform: translateX(-10px)
+            }
+
+            to {
+                transform: translateX(12px)
+            }
+        }
+
+        /* hujan (tetesnya dibuat lewat JavaScript di bawah) */
+        .rain {
+            position: absolute;
+            inset: 0;
+            overflow: hidden
+        }
+
+        .rain i {
+            position: absolute;
+            top: -24px;
+            width: 2px;
+            height: 16px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85));
+            animation: fall .9s linear infinite
+        }
+
+        @keyframes fall {
+            from {
+                transform: translate(0, 0) rotate(12deg)
+            }
+
+            to {
+                transform: translate(-72px, 340px) rotate(12deg)
+            }
+        }
+
+        /* teks judul */
+        .htext {
+            position: relative;
+            z-index: 6
+        }
+
+        .kicker {
+            font-family: Fredoka, Nunito, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            font-size: clamp(10px, 3.1vw, 13px);
             color: #fff;
-            display: grid;
-            place-items: center;
-            flex: none;
-            transition: background .4s
+            -webkit-text-stroke: 3px #1d4d99;
+            paint-order: stroke fill
         }
 
-        .device .dname {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .6px;
-            color: var(--muted);
-            text-transform: uppercase
+        .brand {
+            font-family: Chango, Fredoka, system-ui, sans-serif;
+            font-size: clamp(34px, 11.5vw, 50px);
+            line-height: 1.05;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            color: #fff;
+            -webkit-text-stroke: 6px #1d4d99;
+            paint-order: stroke fill;
+            text-shadow: 0 5px 0 #1d4d99, 0 10px 14px rgba(10, 40, 90, .35)
         }
 
-        .device .dtitle {
-            font-size: 15px;
-            font-weight: 800;
-            line-height: 1.25;
-            color: var(--ink)
+        .brand span {
+            display: inline-block;
+            animation: bob 2.4s ease-in-out infinite;
+            animation-delay: calc(var(--i) * .12s)
         }
 
-        .device .dtitle span {
-            color: var(--accent);
-            transition: color .4s
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-4px)
+            }
         }
 
+        .sub {
+            font-family: Fredoka, Nunito, sans-serif;
+            font-weight: 600;
+            font-size: clamp(11px, 3.3vw, 13px);
+            line-height: 1.35;
+            color: #12397a;
+            max-width: 330px;
+            margin: 12px auto 0;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, .45)
+        }
+
+        /* adegan bawah: ombak, maskot, rambu */
+        .scene {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 128px;
+            pointer-events: none
+        }
+
+        .wave {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 200%;
+            height: 46px
+        }
+
+        .w-back {
+            z-index: 1;
+            height: 54px;
+            opacity: .9;
+            animation: slide 11s linear infinite reverse
+        }
+
+        .w-front {
+            z-index: 3;
+            animation: slide 7s linear infinite
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .mascot {
+            position: absolute;
+            left: 10px;
+            bottom: 26px;
+            width: 108px;
+            z-index: 2;
+            animation: float 3.2s ease-in-out infinite
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-1.5deg)
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(1.5deg)
+            }
+        }
+
+        .umb {
+            transform-box: view-box;
+            transform-origin: 86px 76px;
+            animation: swing 3.2s ease-in-out infinite
+        }
+
+        @keyframes swing {
+
+            0%,
+            100% {
+                transform: rotate(-5deg)
+            }
+
+            50% {
+                transform: rotate(6deg)
+            }
+        }
+
+        .signs {
+            position: absolute;
+            right: 10px;
+            bottom: 4px;
+            width: 128px;
+            z-index: 2
+        }
+
+        .sA,
+        .sB {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: sway 3.4s ease-in-out infinite
+        }
+
+        .sB {
+            animation-duration: 3s;
+            animation-direction: reverse;
+            animation-delay: -1s
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-3deg) translateY(0)
+            }
+
+            50% {
+                transform: rotate(3deg) translateY(-3px)
+            }
+        }
+
+        /* kilat */
+        .flash {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 7;
+            animation: flash 8s infinite
+        }
+
+        @keyframes flash {
+
+            0%,
+            90%,
+            100% {
+                opacity: 0
+            }
+
+            91% {
+                opacity: .4
+            }
+
+            92.5% {
+                opacity: 0
+            }
+
+            94% {
+                opacity: .28
+            }
+
+            96% {
+                opacity: 0
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .banner * {
+                animation: none !important
+            }
+
+            .rain,
+            .flash {
+                display: none
+            }
+        }
+
+        /* ================= HALAMAN UTAMA ================= */
         .top {
             display: flex;
             justify-content: space-between;
@@ -522,23 +780,121 @@
 </head>
 
 <body>
+    <!-- definisi gambar yang dipakai ulang (awan & ombak) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <g id="cloudg" fill="currentColor">
+                <ellipse cx="60" cy="62" rx="48" ry="28" />
+                <circle cx="95" cy="40" r="34" />
+                <circle cx="140" cy="55" r="32" />
+                <ellipse cx="110" cy="68" rx="70" ry="26" />
+                <ellipse cx="110" cy="80" rx="66" ry="14" fill="#000" opacity=".09" />
+            </g>
+            <path id="wvFill"
+                d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 T1350 30 T1500 30 T1650 30 T1800 30 T1950 30 T2100 30 T2250 30 T2400 30 V70 H0 Z" />
+            <path id="wvLine" vector-effect="non-scaling-stroke"
+                d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 T1350 30 T1500 30 T1650 30 T1800 30 T1950 30 T2100 30 T2250 30 T2400 30" />
+        </defs>
+    </svg>
+
     <div class="app t-off" id="app">
 
-        <!-- Banner nama alat -->
-        <div class="device">
-            <div class="chip">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="6" y="6" width="12" height="12" rx="2" />
-                    <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
-                    <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+        <!-- ===== Banner SIAGA-AIR ===== -->
+        <header class="banner">
+            <div class="sky" aria-hidden="true">
+                <svg class="cloud c1" viewBox="0 0 200 100"><use href="#cloudg" /></svg>
+                <svg class="cloud c2" viewBox="0 0 200 100"><use href="#cloudg" /></svg>
+                <svg class="cloud c3" viewBox="0 0 200 100"><use href="#cloudg" /></svg>
+                <div class="rain" id="rain"></div>
+            </div>
+
+            <div class="htext">
+                <div class="kicker">SISTEM DETEKSI BANJIR BERBASIS ESP32</div>
+                <div class="brand" role="img" aria-label="SIAGA-AIR">
+                    <span aria-hidden="true" style="--i:0">S</span><span aria-hidden="true" style="--i:1">I</span><span
+                        aria-hidden="true" style="--i:2">A</span><span aria-hidden="true" style="--i:3">G</span><span
+                        aria-hidden="true" style="--i:4">A</span><span aria-hidden="true" style="--i:5">-</span><span
+                        aria-hidden="true" style="--i:6">A</span><span aria-hidden="true" style="--i:7">I</span><span
+                        aria-hidden="true" style="--i:8">R</span>
+                </div>
+                <p class="sub">Alat pemantau tinggi air dan pintu air otomatis berbasis ESP32</p>
+            </div>
+
+            <div class="scene" aria-hidden="true">
+                <!-- ombak belakang -->
+                <svg class="wave w-back" viewBox="0 0 2400 70" preserveAspectRatio="none">
+                    <use href="#wvFill" fill="#8fd0f0" />
+                </svg>
+
+                <!-- maskot tetes air + payung -->
+                <svg class="mascot" viewBox="0 0 140 130">
+                    <path d="M50 8 C50 8 12 50 12 82 C12 104 29 120 50 120 C71 120 88 104 88 82 C88 50 50 8 50 8 Z"
+                        fill="#9bd5e8" />
+                    <path d="M50 14 C34 34 14 62 14 84 C14 104 30 118 50 118 C38 112 28 100 28 84 C28 64 40 36 50 14 Z"
+                        fill="#62aacb" />
+                    <path d="M50 8 C50 8 12 50 12 82 C12 104 29 120 50 120 C71 120 88 104 88 82 C88 50 50 8 50 8 Z"
+                        fill="none" stroke="#1f3f5b" stroke-width="4.5" stroke-linejoin="round" />
+                    <path d="M37 52 Q31 62 32 72" stroke="#e6f6fb" stroke-width="7" stroke-linecap="round" fill="none"
+                        opacity=".85" />
+                    <circle cx="36" cy="86" r="4.8" fill="#1b1b1b" />
+                    <circle cx="62" cy="82" r="4.8" fill="#1b1b1b" />
+                    <circle cx="63.6" cy="80.4" r="1.4" fill="#fff" />
+                    <ellipse cx="25" cy="97" rx="7" ry="5" fill="#f4a092" />
+                    <ellipse cx="73" cy="93" rx="7" ry="5" fill="#f4a092" />
+                    <path d="M45 93 Q50 98 55 93" stroke="#1b1b1b" stroke-width="2.8" stroke-linecap="round"
+                        fill="none" />
+                    <!-- lengan -->
+                    <path d="M56 104 Q78 108 84 82" fill="none" stroke="#1f3f5b" stroke-width="11"
+                        stroke-linecap="round" />
+                    <path d="M56 104 Q78 108 84 82" fill="none" stroke="#62aacb" stroke-width="5.5"
+                        stroke-linecap="round" />
+                    <!-- payung (berayun) -->
+                    <g class="umb">
+                        <line x1="86" y1="72" x2="105" y2="38" stroke="#1f3f5b" stroke-width="7"
+                            stroke-linecap="round" />
+                        <line x1="86" y1="72" x2="105" y2="38" stroke="#d3eef3" stroke-width="3"
+                            stroke-linecap="round" />
+                        <rect x="103" y="1" width="4" height="7" rx="1.5" fill="#1f3f5b" />
+                        <path
+                            d="M74 38 C76 20 92 6 105 6 C120 8 133 24 136 40 Q128 31 120.5 40 Q113 31 105 40 Q97 31 89.5 40 Q82 31 74 38 Z"
+                            fill="#f0665a" stroke="#1f3f5b" stroke-width="4" stroke-linejoin="round" />
+                        <path d="M89.5 40 C91 24 98 12 105 6 C112 12 119 24 120.5 40 Q113 31 105 40 Q97 31 89.5 40 Z"
+                            fill="#6cc7cf" stroke="#1f3f5b" stroke-width="3" stroke-linejoin="round" />
+                    </g>
+                    <circle cx="86" cy="76" r="8" fill="#62aacb" stroke="#1f3f5b" stroke-width="4" />
+                </svg>
+
+                <!-- rambu peringatan banjir -->
+                <svg class="signs" viewBox="0 0 130 100">
+                    <g class="sA">
+                        <g transform="rotate(-14 38 62)">
+                            <rect x="34" y="60" width="7" height="36" rx="1.5" fill="#a9a9a9" stroke="#1a1d25"
+                                stroke-width="3" />
+                            <path d="M38 22 L59 57 Q61 62 56 62 L20 62 Q15 62 17 57 Z" fill="#f9bd22" stroke="#1a1d25"
+                                stroke-width="5" stroke-linejoin="round" />
+                            <rect x="35.3" y="35" width="5.4" height="14" rx="2" fill="#1a1d25" />
+                            <circle cx="38" cy="55" r="2.8" fill="#1a1d25" />
+                        </g>
+                    </g>
+                    <g class="sB">
+                        <rect x="88" y="58" width="9" height="40" rx="1.5" fill="#a9a9a9" stroke="#1a1d25"
+                            stroke-width="3" />
+                        <path d="M92 4 L122 58 Q125 64 118 64 L66 64 Q59 64 62 58 Z" fill="#f9bd22" stroke="#1a1d25"
+                            stroke-width="5" stroke-linejoin="round" />
+                        <rect x="89" y="22" width="6.4" height="22" rx="2.2" fill="#1a1d25" />
+                        <circle cx="92.2" cy="53" r="3.6" fill="#1a1d25" />
+                    </g>
+                </svg>
+
+                <!-- ombak depan -->
+                <svg class="wave w-front" viewBox="0 0 2400 70" preserveAspectRatio="none">
+                    <use href="#wvFill" fill="#4fa9e0" />
+                    <use href="#wvLine" fill="none" stroke="#e3f5ff" stroke-width="3" />
                 </svg>
             </div>
-            <div>
-                <div class="dname">Alat Sistem Deteksi Banjir · ESP32</div>
-                <div class="dtitle">SIAGA <span>AIR</span></div>
-            </div>
-        </div>
+
+            <div class="flash" aria-hidden="true"></div>
+        </header>
 
         <div class="top">
             <div>
@@ -725,7 +1081,7 @@
             if (notifOn && prev && ST[d.status] && ST[prev.status] &&
                 ST[d.status].rank > ST[prev.status].rank &&
                 "Notification" in window && Notification.permission === "granted") {
-                new Notification("SIAGA AIR · Kali Jagir", { body: `${ST[d.status].label}: ${ST[d.status].desc}` });
+                new Notification("SIAGA-AIR · Kali Jagir", { body: `${ST[d.status].label}: ${ST[d.status].desc}` });
             }
 
             flash("cAir");
@@ -871,6 +1227,19 @@
             store.set("pa_notif", notifOn);
             render();
         });
+
+        /* ============ HUJAN DI BANNER ============ */
+        (function buatHujan() {
+            const r = $("rain");
+            for (let i = 0; i < 28; i++) {
+                const d = document.createElement("i");
+                d.style.left = (Math.random() * 110 - 5) + "%";
+                d.style.animationDuration = (0.7 + Math.random() * 0.8).toFixed(2) + "s";
+                d.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + "s";
+                d.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+                r.appendChild(d);
+            }
+        })();
 
         render();
         setInterval(render, 1000);
